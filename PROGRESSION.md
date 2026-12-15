@@ -17,7 +17,6 @@ Bilan : PostgreSQL 19.0 et DBeaver opérationnels (preuve : `SELECT version();` 
 - Prouver que dvdrental est chargée : `SELECT count(*) FROM film;` = 1000 dans DBeaver
 - Tâche 3 : pratique guidée dans DBeaver (tables, colonnes de `customer`, diagramme ER)
 - Tâche 4 : exercices 1 à 9 sur dvdrental
-- Tâche 7 : expliquer à voix haute ce qu'est une base de données (si non faite ce soir)
 
 ### Jour 2 – Jointures et agrégats
 - [ ] INNER JOIN et LEFT JOIN maîtrisés
@@ -178,6 +177,7 @@ Bilan :
 - NULL = inconnu, d'où IS NULL (savoir expliquer le pourquoi)
 - Filtrer une période : `>= début AND < lendemain`, pas BETWEEN
 - Git en ligne de commande (clone, status, add, commit, push)
+- Vulgariser pour un non-technicien : partir d'une image concrète et répondre au problème de l'utilisateur (à travailler en semaine 3, jour 5)
 
 ## Certifications
 - [ ] Micro-certification « Welcome to ServiceNow »
