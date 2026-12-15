@@ -11,14 +11,13 @@ Candidatures envoyées : 0 / 30
 - [x] DBeaver installé et connecté à PostgreSQL
 - [ ] Base dvdrental importée et interrogeable
 - [ ] Révision de SELECT, WHERE, ORDER BY
-- [ ] Dépôt GitHub `carnet-support` créé avec sa structure
-Bilan : PostgreSQL 19.0 et DBeaver opérationnels (preuve : `SELECT version();` dans DBeaver). SQLBolt leçons 1 à 6 terminées. Bases SQL plus fragiles que prévu : requête d'échauffement écrite avec aide, piège des apostrophes sur une colonne, BETWEEN sur les dates. Installation laborieuse mais formatrice (Path, fichier introuvable, PowerShell contre psql). Fiche `sql.md` et journal rédigés.
+- [x] Dépôt GitHub `carnet-support` créé avec sa structure
+Bilan : PostgreSQL 19.0 et DBeaver opérationnels (preuve : `SELECT version();` dans DBeaver). SQLBolt leçons 1 à 6 terminées. Bases SQL plus fragiles que prévu : requête d'échauffement écrite avec aide, piège des apostrophes sur une colonne, BETWEEN sur les dates. Installation laborieuse mais formatrice (Path, fichier introuvable, PowerShell contre psql). Fiche `sql.md` et journal publiés sur GitHub (premier push réussi).
 À reprendre :
 - Prouver que dvdrental est chargée : `SELECT count(*) FROM film;` = 1000 dans DBeaver
 - Tâche 3 : pratique guidée dans DBeaver (tables, colonnes de `customer`, diagramme ER)
 - Tâche 4 : exercices 1 à 9 sur dvdrental
 - Tâche 7 : expliquer à voix haute ce qu'est une base de données (si non faite ce soir)
-- Premier push Git du carnet (si non fait ce soir)
 
 ### Jour 2 – Jointures et agrégats
 - [ ] INNER JOIN et LEFT JOIN maîtrisés
