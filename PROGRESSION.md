@@ -1,7 +1,7 @@
 # Progression – Formation support applicatif
 
 Date de démarrage : 15/12/2026
-Jour en cours : Semaine 1, jour 2 (avec reprise du jour 1)
+Jour en cours : Semaine 1, jour 3 (avec reprise du jour 2)
 Candidatures envoyées : 0 / 30
 
 ## Semaine 1 – SQL de diagnostic
@@ -9,21 +9,19 @@ Candidatures envoyées : 0 / 30
 ### Jour 1 – Installation et révision des bases (15/12)
 - [x] PostgreSQL installé et fonctionnel
 - [x] DBeaver installé et connecté à PostgreSQL
-- [ ] Base dvdrental importée et interrogeable
-- [ ] Révision de SELECT, WHERE, ORDER BY
+- [x] Base dvdrental importée et interrogeable
+- [x] Révision de SELECT, WHERE, ORDER BY
 - [x] Dépôt GitHub `carnet-support` créé avec sa structure
 Bilan : PostgreSQL 19.0 et DBeaver opérationnels (preuve : `SELECT version();` dans DBeaver). SQLBolt leçons 1 à 6 terminées. Bases SQL plus fragiles que prévu : requête d'échauffement écrite avec aide, piège des apostrophes sur une colonne, BETWEEN sur les dates. Installation laborieuse mais formatrice (Path, fichier introuvable, PowerShell contre psql). Fiche `sql.md` et journal publiés sur GitHub (premier push réussi).
-À reprendre :
-- Prouver que dvdrental est chargée : `SELECT count(*) FROM film;` = 1000 dans DBeaver
-- Tâche 3 : pratique guidée dans DBeaver (tables, colonnes de `customer`, diagramme ER)
-- Tâche 4 : exercices 1 à 9 sur dvdrental
+À reprendre : rien (rattrapé le 16/12).
 
-### Jour 2 – Jointures et agrégats
-- [ ] INNER JOIN et LEFT JOIN maîtrisés
+### Jour 2 – Jointures et agrégats (16/12)
+- [x] INNER JOIN et LEFT JOIN maîtrisés
 - [ ] COUNT, SUM, AVG, MIN, MAX
 - [ ] 15 requêtes écrites et corrigées
-Bilan :
+Bilan : reprise du jour 1 faite (dvdrental vérifiée, 5 requêtes, 3 justes du premier coup). SQLBolt 7 à 12 terminé. Différence INNER/LEFT comprise et vérifiée sur dvdrental (958 + 42 = 1000). WHERE et HAVING compris. Agrégats vus sur SQLBolt mais pas encore pratiqués sur dvdrental.
 À reprendre :
+- Les 15 requêtes de jointures et d'agrégats sur dvdrental (valident COUNT, SUM, AVG, MIN, MAX)
 
 ### Jour 3 – Trouver des doublons et des données orphelines
 - [ ] GROUP BY et HAVING pour trouver des doublons
@@ -173,9 +171,9 @@ Bilan :
 
 ## Points faibles à retravailler
 - Écrire une requête SELECT complète sans aide (échauffement à refaire)
-- Apostrophes : valeurs oui, noms de colonnes non
+- Apostrophes : texte et dates oui, nombres et colonnes non (guillemets doubles = colonnes en PostgreSQL)
 - NULL = inconnu, d'où IS NULL (savoir expliquer le pourquoi)
-- Filtrer une période : `>= début AND < lendemain`, pas BETWEEN
+- Conclure trop vite : 0 ligne ne prouve pas une contrainte
 - Git en ligne de commande (clone, status, add, commit, push)
 - Vulgariser pour un non-technicien : partir d'une image concrète et répondre au problème de l'utilisateur (à travailler en semaine 3, jour 5)
 
