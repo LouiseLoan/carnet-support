@@ -1,7 +1,7 @@
 # Progression – Formation support applicatif
 
 Date de démarrage : 15/12/2026
-Jour en cours : Semaine 1, jour 3 (avec reprise du jour 2)
+Jour en cours : Semaine 1, jour 4 (avec reprise du jour 3, jour 4 compressé)
 Candidatures envoyées : 0 / 30
 
 ## Semaine 1 – SQL de diagnostic
@@ -17,18 +17,21 @@ Bilan : PostgreSQL 19.0 et DBeaver opérationnels (preuve : `SELECT version();` 
 
 ### Jour 2 – Jointures et agrégats (16/12)
 - [x] INNER JOIN et LEFT JOIN maîtrisés
-- [ ] COUNT, SUM, AVG, MIN, MAX
-- [ ] 15 requêtes écrites et corrigées
+- [x] COUNT, SUM, AVG, MIN, MAX
+- [x] 15 requêtes écrites et corrigées
 Bilan : reprise du jour 1 faite (dvdrental vérifiée, 5 requêtes, 3 justes du premier coup). SQLBolt 7 à 12 terminé. Différence INNER/LEFT comprise et vérifiée sur dvdrental (958 + 42 = 1000). WHERE et HAVING compris. Agrégats vus sur SQLBolt mais pas encore pratiqués sur dvdrental.
-À reprendre :
-- Les 15 requêtes de jointures et d'agrégats sur dvdrental (valident COUNT, SUM, AVG, MIN, MAX)
+À reprendre : rien (15 requêtes faites le 17/12, enregistrées dans `exercices/semaine-1/jour-02-jointures-agregats.sql`).
 
-### Jour 3 – Trouver des doublons et des données orphelines
+### Jour 3 – Trouver des doublons et des données orphelines (17/12)
 - [ ] GROUP BY et HAVING pour trouver des doublons
 - [ ] LEFT JOIN avec IS NULL pour trouver des données orphelines
 - [ ] Sous-requêtes
-Bilan :
+Bilan : échauffement réussi sans aide. Journée consacrée aux 15 requêtes du jour 2 : jointures multiples et agrégats acquis. Bons réflexes nouveaux : demander la définition métier (requêtes 7, 14, 15), repérer une anomalie (locations sans paiement). Erreurs instructives : vue customer_list, niveau film/exemplaire, alias dans HAVING. Le cœur du jour 3 n'a pas été abordé.
 À reprendre :
+- Tâche 2 : PostgreSQL Tutorial, pages GROUP BY, HAVING, Subquery
+- Tâche 3 : pratique guidée (doublon dans actor, sous-requête sur la durée moyenne, exemplaires jamais loués)
+- Tâche 4 : PostgreSQL Exercises, Joins and Subqueries et Aggregation
+- Tâche 7 : explication écrite
 
 ### Jour 4 – Enquêter dans une base
 - [ ] EXISTS et NOT EXISTS
@@ -173,7 +176,8 @@ Bilan :
 - Écrire une requête SELECT complète sans aide (échauffement à refaire)
 - Apostrophes : texte et dates oui, nombres et colonnes non (guillemets doubles = colonnes en PostgreSQL)
 - NULL = inconnu, d'où IS NULL (savoir expliquer le pourquoi)
-- Conclure trop vite : 0 ligne ne prouve pas une contrainte
+- Conclure trop vite : 0 ligne ne prouve pas une règle (email jour 2, comptes créés à la location jour 3)
+- Toujours mettre des alias sur les colonnes calculées
 - Git en ligne de commande (clone, status, add, commit, push)
 - Vulgariser pour un non-technicien : partir d'une image concrète et répondre au problème de l'utilisateur (à travailler en semaine 3, jour 5)
 

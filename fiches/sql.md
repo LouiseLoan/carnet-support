@@ -72,6 +72,7 @@ Vérifié sur dvdrental : 1000 films = 958 en stock (INNER JOIN) + 42 sans stock
 | `COUNT(*)` | le nombre de lignes |
 | `COUNT(col)` | le nombre de lignes où `col` n'est pas NULL |
 | `SUM`, `AVG`, `MIN`, `MAX` | somme, moyenne, minimum, maximum |
+| `ROUND(x, 2)` | arrondit à 2 décimales : `ROUND(AVG(amount), 2)` |
 
 ```sql
 SELECT customer_id, SUM(amount) AS total
@@ -83,6 +84,10 @@ ORDER BY total DESC;
 ```
 - Sans `GROUP BY` : un seul chiffre pour toute la table. Avec : un chiffre par groupe.
 - Toute colonne du `SELECT` est soit dans un agrégat, soit dans le `GROUP BY`.
+- Exception PostgreSQL : regrouper par la clé primaire suffit pour afficher les autres colonnes de la table (refusé par SQL Server et Oracle).
+- Toujours garder l'id dans le `GROUP BY` : regrouper par nom fusionne les homonymes.
+- `COUNT(cle_de_droite)` plutôt que `COUNT(*)` après un LEFT JOIN, pour compter 0 et pas 1.
+- Un `GROUP BY` ne crée pas de groupe vide : les mois sans location n'apparaissent pas.
 - NULL ou valeur par défaut (0, '') : un 0 à la place d'une donnée inconnue fausse les moyennes (`AVG` ignore les NULL, pas les 0).
 
 ## Expressions et alias
@@ -108,7 +113,27 @@ WHERE length / 60.0 > 3;
 | 8 | `LIMIT` / `OFFSET` |
 
 - Un alias du `SELECT` n'existe pas encore dans `WHERE` ni `HAVING` : y répéter l'expression.
-- Il est utilisable dans `ORDER BY`.
+- Il est utilisable dans `ORDER BY` (et, en PostgreSQL seulement, dans `GROUP BY`).
+
+## Dates par période
+```sql
+SELECT DATE_TRUNC('month', rental_date) AS mois, COUNT(*) AS nb
+FROM rental
+GROUP BY DATE_TRUNC('month', rental_date)
+ORDER BY mois;
+```
+- `DATE_TRUNC('month', d)` ramène une date au 1er du mois. Aussi `'day'`, `'week'`, `'year'`.
+- `TO_CHAR(d, 'YYYY-MM')` pour un affichage lisible.
+- Mot réservé (`month`, `language`) : DBeaver l'entoure de guillemets. Préférer un alias en français (`mois`).
+
+## Réflexes support
+- Demander la définition métier avant d'écrire (CA « par magasin » = magasin du client ou de l'encaissement ?).
+- Une requête = une question. Une anomalie trouvée en route se signale à part, avec sa propre requête.
+- Identifier un client par un critère unique (email, id), jamais par le nom.
+- Partir de la table qui répond à la question (« ses paiements » → `FROM payment`).
+- Une vue (ex. `customer_list`) cache des jointures : pour compter, utiliser la table source.
+- Choisir le bon niveau : « film jamais loué » ≠ « exemplaire jamais loué ».
+- Lire le message d'erreur en entier : il donne souvent la solution.
 
 ## PostgreSQL sous Windows
 ```powershell
