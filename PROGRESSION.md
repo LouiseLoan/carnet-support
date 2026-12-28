@@ -1,7 +1,7 @@
 # Progression – Formation support applicatif
 
 Date de démarrage : 15/12/2026
-Jour en cours : Semaine 1, jour 4 (avec reprise du jour 3, jour 4 compressé)
+Jour en cours : Semaine 1, jour 5
 Candidatures envoyées : 0 / 30
 
 ## Semaine 1 – SQL de diagnostic
@@ -22,23 +22,19 @@ Bilan : PostgreSQL 19.0 et DBeaver opérationnels (preuve : `SELECT version();` 
 Bilan : reprise du jour 1 faite (dvdrental vérifiée, 5 requêtes, 3 justes du premier coup). SQLBolt 7 à 12 terminé. Différence INNER/LEFT comprise et vérifiée sur dvdrental (958 + 42 = 1000). WHERE et HAVING compris. Agrégats vus sur SQLBolt mais pas encore pratiqués sur dvdrental.
 À reprendre : rien (15 requêtes faites le 17/12, enregistrées dans `exercices/semaine-1/jour-02-jointures-agregats.sql`).
 
-### Jour 3 – Trouver des doublons et des données orphelines (17/12)
-- [ ] GROUP BY et HAVING pour trouver des doublons
-- [ ] LEFT JOIN avec IS NULL pour trouver des données orphelines
-- [ ] Sous-requêtes
-Bilan : échauffement réussi sans aide. Journée consacrée aux 15 requêtes du jour 2 : jointures multiples et agrégats acquis. Bons réflexes nouveaux : demander la définition métier (requêtes 7, 14, 15), repérer une anomalie (locations sans paiement). Erreurs instructives : vue customer_list, niveau film/exemplaire, alias dans HAVING. Le cœur du jour 3 n'a pas été abordé.
-À reprendre :
-- Tâche 2 : PostgreSQL Tutorial, pages GROUP BY, HAVING, Subquery
-- Tâche 3 : pratique guidée (doublon dans actor, sous-requête sur la durée moyenne, exemplaires jamais loués)
-- Tâche 4 : PostgreSQL Exercises, Joins and Subqueries et Aggregation
-- Tâche 7 : explication écrite
+### Jour 3 – Trouver des doublons et des données orphelines (17/12 et 28/12)
+- [x] GROUP BY et HAVING pour trouver des doublons
+- [x] LEFT JOIN avec IS NULL pour trouver des données orphelines
+- [x] Sous-requêtes
+Bilan : 15 requêtes du jour 2 faites le 17/12. Le 28/12 : doublon Susan Davis trouvé et examiné sans modification, orphelins trouvés de trois façons, sous-requête à deux niveaux réussie avec aide (AVG de SUM).
+À reprendre : rien.
 
-### Jour 4 – Enquêter dans une base
-- [ ] EXISTS et NOT EXISTS
-- [ ] Fonctions de date : ce qui a été créé ou modifié hier, la semaine dernière
-- [ ] SQL Murder Mystery résolu
-Bilan :
-À reprendre :
+### Jour 4 – Enquêter dans une base (28/12)
+- [x] EXISTS et NOT EXISTS
+- [x] Fonctions de date : ce qui a été créé ou modifié hier, la semaine dernière
+- [x] SQL Murder Mystery résolu
+Bilan : jours 3 et 4 fusionnés après 11 jours de pause. Échauffement réussi sans aide. NOT EXISTS réussi du premier coup en exercice, mais oubli du lien de corrélation au Murder Mystery. Piège EXTRACT(DAY) corrigé. Murder Mystery résolu avec le bonus (commanditaire). Fichier `exercices/semaine-1/jour-04-murder-mystery.sql`.
+À reprendre : rien.
 
 ### Jour 5 – Corriger sans risque
 - [ ] Toujours un SELECT avec la même condition avant un UPDATE ou un DELETE
@@ -176,8 +172,10 @@ Bilan :
 - Écrire une requête SELECT complète sans aide (échauffement à refaire)
 - Apostrophes : texte et dates oui, nombres et colonnes non (guillemets doubles = colonnes en PostgreSQL)
 - NULL = inconnu, d'où IS NULL (savoir expliquer le pourquoi)
-- Conclure trop vite : 0 ligne ne prouve pas une règle (email jour 2, comptes créés à la location jour 3)
+- Conclure trop vite : 0 ligne ne prouve pas une règle (email jour 2, comptes créés à la location jour 3, doublon Susan Davis jour 4)
 - Toujours mettre des alias sur les colonnes calculées
+- EXISTS : ne pas oublier la ligne de lien (sous-requête corrélée)
+- Regarder les vraies valeurs d'une colonne avant de filtrer dessus
 - Git en ligne de commande (clone, status, add, commit, push)
 - Vulgariser pour un non-technicien : partir d'une image concrète et répondre au problème de l'utilisateur (à travailler en semaine 3, jour 5)
 

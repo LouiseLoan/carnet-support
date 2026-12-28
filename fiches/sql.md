@@ -135,6 +135,96 @@ ORDER BY mois;
 - Choisir le bon niveau : « film jamais loué » ≠ « exemplaire jamais loué ».
 - Lire le message d'erreur en entier : il donne souvent la solution.
 
+## Doublons
+```sql
+-- 1. Détecter : même valeur métier, plusieurs lignes
+SELECT first_name, last_name, COUNT(*) AS nb
+FROM actor
+GROUP BY first_name, last_name
+HAVING COUNT(*) > 1;
+
+-- 2. Examiner : afficher les lignes complètes (impossible dans la même requête de regroupement)
+SELECT *
+FROM actor
+WHERE (first_name, last_name) IN (
+    SELECT first_name, last_name FROM actor
+    GROUP BY first_name, last_name HAVING COUNT(*) > 1
+);
+```
+- Ajouter l'id au `GROUP BY` fait disparaître le doublon (une pile par id).
+- Un doublon potentiel (Susan Davis, id 101 et 110) ne se fusionne **jamais** sur une hypothèse : documenter, demander confirmation au responsable des données.
+- Des données différentes (films différents) sont compatibles avec les deux hypothèses : elles ne prouvent rien.
+
+## Orphelins : 3 méthodes
+| Méthode | Quand l'utiliser |
+| --- | --- |
+| `LEFT JOIN … WHERE droite.cle IS NULL` | pour afficher aussi des colonnes des deux tables |
+| `NOT IN (sous-requête)` | à éviter si la colonne peut être NULL : un seul NULL = 0 ligne, sans erreur |
+| `NOT EXISTS (sous-requête corrélée)` | le choix le plus sûr, souvent le plus rapide |
+
+## EXISTS / NOT EXISTS (à bien retenir)
+```sql
+SELECT i.inventory_id, i.store_id, f.title
+FROM inventory i
+JOIN film f ON i.film_id = f.film_id
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM rental r
+    WHERE r.inventory_id = i.inventory_id   -- lien avec la ligne en cours
+);
+```
+- **Sous-requête corrélée** : elle est évaluée **pour chaque ligne** de la requête principale (« pour cet exemplaire-ci, existe-t-il une location ? »).
+- **Sans la ligne de lien**, la question devient « existe-t-il **une** location quelconque ? » : vrai (ou faux) pour toutes les lignes. Erreur faite au Murder Mystery.
+- `EXISTS` est vrai dès que la sous-requête renvoie **au moins une ligne**. Il ne lit jamais les valeurs.
+- **`SELECT 1`** = valeur bidon, par convention : seule l'existence d'une ligne compte. `SELECT *` ou `SELECT r.rental_id` donnent le même résultat. Équivalent Kotlin : `isNotEmpty()`.
+- `NOT EXISTS` = aucune ligne trouvée = orphelin.
+
+## Sous-requêtes
+```sql
+-- Valeur calculée (une seule valeur)
+SELECT title, length FROM film
+WHERE length > (SELECT AVG(length) FROM film);          -- moyenne exacte : 115,27
+
+-- Liste de valeurs
+WHERE i.inventory_id NOT IN (SELECT r.inventory_id FROM rental r)
+
+-- Sous-requête dans le FROM (table temporaire) : moyenne de totaux
+SELECT AVG(total)
+FROM (SELECT customer_id, SUM(amount) AS total
+      FROM payment GROUP BY customer_id) AS totaux;
+```
+- `AVG(SUM(x))` est interdit : deux agrégats = deux requêtes emboîtées.
+- Une sous-requête dans le `FROM` doit avoir un alias (`AS totaux`).
+- Construire en briques : lancer chaque sous-requête seule avant de l'emboîter.
+- Une sous-requête plutôt qu'une valeur tapée à la main : valeur exacte, et juste si les données changent.
+
+## Calculs de dates
+```sql
+WHERE rental_date >= (SELECT MAX(rental_date) - INTERVAL '7 days' FROM rental)
+WHERE rental_date >= CURRENT_DATE - INTERVAL '1 day' AND rental_date < CURRENT_DATE   -- hier
+WHERE last_update::date = DATE '2013-05-26'                                           -- jour complet
+```
+- `INTERVAL '7 days'`, `'1 day'`, `'2 hours'`, `'1 month'` pour ajouter ou retirer une durée.
+- `EXTRACT(DAY FROM d)` = numéro du jour dans le mois seulement (26) : piège, il ignore le mois et l'année.
+- `DATE_TRUNC('day', d)` ou `d::date` pour comparer une date complète sans l'heure.
+- Une fonction sur la colonne empêche l'usage de l'index : en production, préférer `>= jour AND < lendemain`.
+
+## SQLite (Murder Mystery) et PostgreSQL
+| SQLite tolère | PostgreSQL exige |
+| --- | --- |
+| `"gold"` (guillemets doubles pour une valeur) | `'gold'` (guillemets doubles = nom de colonne) |
+| `'20180109'` comparé à un nombre | `20180109` sans apostrophes |
+| `SELECT *` avec `GROUP BY` | colonnes dans un agrégat ou dans le `GROUP BY` |
+| `LIKE` insensible à la casse | `LIKE` sensible, `ILIKE` insensible |
+
+## Méthode d'enquête (Murder Mystery)
+1. Partir du fait connu (rapport de police : date, lieu, type).
+2. Lire chaque résultat en entier : il donne l'indice suivant (témoins, interrogatoires).
+3. Avant de filtrer une colonne, regarder ses vraies valeurs (`SELECT * … LIMIT 5`) : `check_in_time` = heure, `check_in_date` = date.
+4. Croiser les tables par leurs clés, ajouter un indice à la fois, vérifier le nombre de lignes à chaque étape.
+5. Filtrer sur la période exacte de l'indice (décembre 2017, pas toute l'année).
+6. Confirmer la conclusion (table `solution`) avant de l'annoncer.
+
 ## PostgreSQL sous Windows
 ```powershell
 psql --version
