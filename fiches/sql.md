@@ -225,6 +225,61 @@ WHERE last_update::date = DATE '2013-05-26'                                     
 5. Filtrer sur la période exacte de l'indice (décembre 2017, pas toute l'année).
 6. Confirmer la conclusion (table `solution`) avant de l'annoncer.
 
+## Corriger sans risque (transactions)
+```sql
+-- 1. Vérifier avant : même condition que la modification
+SELECT * FROM customer_copie WHERE customer_id = 10;        -- 1 ligne
+BEGIN;
+-- 2. Modifier
+UPDATE customer_copie SET last_name = UPPER(last_name), last_update = NOW()
+WHERE customer_id = 10;                                     -- UPDATE 1
+-- 3. Vérifier après
+SELECT * FROM customer_copie WHERE customer_id = 10;
+-- 4. Valider si le nombre de lignes est le bon, sinon annuler
+COMMIT;   -- ou ROLLBACK;
+```
+| Commande | Effet |
+| --- | --- |
+| `BEGIN` | ouvre une transaction (DBeaver en mode Manual Commit = équivalent) |
+| `COMMIT` | valide, définitif |
+| `ROLLBACK` | annule tout depuis le `BEGIN` |
+| `RETURNING *` | affiche les lignes modifiées ou supprimées (preuve) |
+| `CREATE TABLE x AS SELECT * FROM y` | copie de travail, sans clé primaire ni contraintes |
+
+- Condition du `SELECT` = condition de l'`UPDATE`/`DELETE`, au caractère près.
+- Nombre de lignes de l'`UPDATE` différent du `SELECT` : `ROLLBACK`.
+- `UPDATE` sans `WHERE` = toute la table (599 lignes). Rattrapé par `ROLLBACK`.
+- Erreur dans une transaction PostgreSQL : tout est bloqué jusqu'au `ROLLBACK` explicite.
+- Déconnexion sans `COMMIT` = annulation automatique.
+- Transaction ouverte = verrous sur les lignes : ne pas la laisser ouverte.
+- Désactiver un client (`active = 0`, `activebool = false`) plutôt que le supprimer.
+- Doublon complet sans clé primaire : `ctid` (adresse physique de la ligne) pour n'en supprimer qu'une. À utiliser dans la foulée, il change après un UPDATE ou un VACUUM.
+- Mot ambigu (« inactif » : `active` ou `activebool` ?) : demander la définition avant de modifier.
+- Erreur déjà validée : pas de retour en arrière, nouveau ticket de correction tracé (105-bis).
+
+## Trace écrite d'une correction
+```sql
+/*
+ * Ticket 103 – objet
+ * Date : 29/12/2026 – Base : dvdrental (customer_copie)
+ */
+-- 1 : vérification avant : nombre de lignes, valeurs
+-- 2 : modification : UPDATE n
+-- 3 : vérification après : nombre de lignes, valeurs
+-- résultat : ce qui a changé + anomalies constatées
+```
+- Commentaires et requête doivent concorder (ctid, id, chiffres) : sinon la trace ne prouve rien.
+- Contrôle négatif (0 ligne restante) + contrôle positif (les lignes sont bien au bon endroit).
+
+## SQL Server et Oracle
+| | PostgreSQL | SQL Server | Oracle |
+| --- | --- | --- | --- |
+| 10 premières lignes | `LIMIT 10` (à la fin) | `SELECT TOP 10 …` | `FETCH FIRST 10 ROWS ONLY` (à la fin) |
+| Date du jour | `NOW()`, `CURRENT_DATE` | `GETDATE()` | `SYSDATE` |
+| Transaction | `BEGIN` | `BEGIN TRANSACTION` | implicite, `COMMIT` obligatoire |
+| Concaténer | `\|\|` | `+` | `\|\|` |
+- La logique SQL est la même partout, seuls quelques mots-clés changent.
+
 ## PostgreSQL sous Windows
 ```powershell
 psql --version

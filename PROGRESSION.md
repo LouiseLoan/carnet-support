@@ -1,7 +1,7 @@
 # Progression – Formation support applicatif
 
 Date de démarrage : 15/12/2026
-Jour en cours : Semaine 1, jour 5
+Jour en cours : Semaine 2, jour 1
 Candidatures envoyées : 0 / 30
 
 ## Semaine 1 – SQL de diagnostic
@@ -36,13 +36,13 @@ Bilan : 15 requêtes du jour 2 faites le 17/12. Le 28/12 : doublon Susan Davis t
 Bilan : jours 3 et 4 fusionnés après 11 jours de pause. Échauffement réussi sans aide. NOT EXISTS réussi du premier coup en exercice, mais oubli du lien de corrélation au Murder Mystery. Piège EXTRACT(DAY) corrigé. Murder Mystery résolu avec le bonus (commanditaire). Fichier `exercices/semaine-1/jour-04-murder-mystery.sql`.
 À reprendre : rien.
 
-### Jour 5 – Corriger sans risque
-- [ ] Toujours un SELECT avec la même condition avant un UPDATE ou un DELETE
-- [ ] Travailler dans une transaction : BEGIN, vérifier le nombre de lignes, puis COMMIT ou ROLLBACK
-- [ ] Garder une trace écrite des requêtes passées en production
-- [ ] Notions sur les différences avec SQL Server et Oracle (TOP ou ROWNUM, fonctions de date)
-Bilan :
-À reprendre :
+### Jour 5 – Corriger sans risque (29/12)
+- [x] Toujours un SELECT avec la même condition avant un UPDATE ou un DELETE
+- [x] Travailler dans une transaction : BEGIN, vérifier le nombre de lignes, puis COMMIT ou ROLLBACK
+- [x] Garder une trace écrite des requêtes passées en production
+- [x] Notions sur les différences avec SQL Server et Oracle (TOP ou ROWNUM, fonctions de date)
+Bilan : échauffement NOT EXISTS réussi sans aide. UPDATE sans WHERE (599 lignes) annulé par ROLLBACK. 5 tickets de correction sur `customer_copie` avec trace écrite, plus un 105-bis pour corriger une erreur validée (« inactif » pris sur `activebool` au lieu de `active`). Incohérence ctid entre commentaire et requête au ticket 104. Top 10 réécrit en SQL Server et Oracle sans erreur. Fichier `exercices/requetes-diagnostic.sql` (20 requêtes).
+À reprendre : rien.
 
 ## Semaine 2 – API, logs, Linux et réseau
 
@@ -157,7 +157,7 @@ Bilan :
 À reprendre :
 
 ## Validations hebdomadaires
-- [ ] Validation semaine 1 : 20 requêtes de diagnostic écrites sur dvdrental et gardées dans un fichier
+- [x] Validation semaine 1 : 20 requêtes de diagnostic écrites sur dvdrental et gardées dans un fichier
 - [ ] Validation semaine 1 : CV adapté au support applicatif
 - [ ] Validation semaine 2 : script Bash qui extrait les lignes ERROR d'un log et les compte par heure
 - [ ] Validation semaine 2 : 10 premières candidatures envoyées
@@ -174,8 +174,9 @@ Bilan :
 - NULL = inconnu, d'où IS NULL (savoir expliquer le pourquoi)
 - Conclure trop vite : 0 ligne ne prouve pas une règle (email jour 2, comptes créés à la location jour 3, doublon Susan Davis jour 4)
 - Toujours mettre des alias sur les colonnes calculées
-- EXISTS : ne pas oublier la ligne de lien (sous-requête corrélée)
 - Regarder les vraies valeurs d'une colonne avant de filtrer dessus
+- Mot ambigu dans une demande (« inactif ») : demander la définition avant de modifier
+- Trace écrite : commentaires et requête doivent concorder
 - Git en ligne de commande (clone, status, add, commit, push)
 - Vulgariser pour un non-technicien : partir d'une image concrète et répondre au problème de l'utilisateur (à travailler en semaine 3, jour 5)
 
